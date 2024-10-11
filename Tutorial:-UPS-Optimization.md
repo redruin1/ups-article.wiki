@@ -7,7 +7,7 @@ For figuring out what specific components of your base are consuming more time t
 
 ## Definition
 
-**Updates Per Second** (abbreviated UPS) is the measurement of frequency that Factorio's simulation runs at, which can be viewed by selecting the `show-fps` option in [debug mode](https://wiki.factorio.com/Debug_mode). By default, Factorio will try to run the game's simulation at a rate of 60 times per second. Having a UPS less than 60 means that the save is unable to simulate the game fast enough, which is a common problem when creating large, hardware-demanding factories.
+**Updates Per Second** (abbreviated UPS) is the measurement of frequency that Factorio's simulation runs at, which can be viewed by selecting the `show-fps` option in [debug mode](https://wiki.factorio.com/Debug_mode). By default, Factorio will try to run the game's simulation at a rate of 60 ticks per second. Having a UPS less than 60 means that the save is unable to simulate the game fast enough, which is a common problem when creating large, hardware-demanding factories.
 
 **UPS Optimization** is the process of re/designing Factorio bases to try to be as hardware efficient as possible, usually to push the factory's scale to it's utmost limit on a particular machine. Even if not pushing for the largest production rate possible for a given computer, knowing the underlying computational cost between different game entities and interactions can help stave off or even prevent the onset of performance issues with large bases or on systems with weaker hardware.
 
