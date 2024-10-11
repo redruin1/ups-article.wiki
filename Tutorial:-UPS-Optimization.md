@@ -1,5 +1,3 @@
-# Tutorial: UPS Optimization
-
 ## NOTE:
 
 This article is intended to show users how to generally change their factory designs to make their bases more performant.
