@@ -88,7 +88,7 @@ In parallel to decreasing the amount of time inserters are active, ensuring an i
 
 The most natural way to reduce inserter thrashing is to simply produce more materials than you consume for a given production line. If you do this, machines will slowly fill up with input material as their outputs become saturated, meaning that inserters will only transfer items when space opens up in the destination, and when they do it will typically be a full stack. Colloquially, this idea of overbuilding inputs to guarantee item saturation is referred to as *"Backpressure"*.
 
-![An example video of inserter thrashing on the left and backpressure on the right.](./img/backpressure-cropped.gif)
+![An example video of inserter thrashing on the left and backpressure on the right.](https://github.com/redruin1/ups-article/blob/main/img/backpressure-cropped.gif)
 
 *The left output belt consumes more than the assembler can produce, while the right one generates surplus. The right inserter grabs multiple speed modules every swing, while the one on the left only picks up one per swing. For illustration purposes; not UPS optimal.*
 
@@ -98,7 +98,7 @@ Backpressure is the preferred method for reducing inserter activity, as it adds 
 
 However, we can coerce inserters to behave as we want using the [Circuit Network](https://wiki.factorio.com/Circuit_network). By creating a [pulse generator](https://wiki.factorio.com/Tutorial:Combinator_tutorial#Pulse_generators), we can wait a certain amount of time for a full stack's worth of items to be produced before sending a signal to the inserters telling them to swing:
 
-![An example of regular swing mechanics vs. clocked inserters.](./img/clocking-cropped.gif)
+![An example of regular swing mechanics vs. clocked inserters.](https://github.com/redruin1/ups-article/blob/main/img/clocking-cropped.gif)
 
 *The left side is default, and the right side is clocked. The left side output inserters swing far more than the ones on the right. For illustration purposes; not UPS optimal.*
 
@@ -176,7 +176,7 @@ Different categories of train stop conditions themselves also incur different UP
 
 Even if complex schedule conditions like "Item Count" are absolutely necessary, it may still be possible to reduce their UPS impact (under certain circumstances). For example, suppose you need to check a complex assortment of items at a particular station, but you know that it will take at least 3 minutes before the stop can reasonably be expected to  load those items. What you can do in this case is prepend a comparatively cheap "Time Passed" condition, ANDed with the rest of your wait conditions:
 
-![An example of using wait-condition short circuiting.](./img/train-stop-prepend.png)
+![An example of using wait-condition short circuiting.](https://github.com/redruin1/ups-article/blob/main/img/train-stop-prepend.png)
 
 Factorio implements [short-circuiting](https://en.wikipedia.org/wiki/Short-circuit_evaluation) with wait conditions, which means that the game will check the "Time Passed" condition first, and will only evaluate the following expensive checks if it is true. Hence, instead of checking the set of expensive conditions every single tick while the train is stopped at that station, if the conditions are met by the time 3 minutes have passed, the game will only have to check the expensive conditions exactly once. [[2]](https://mulark.github.io/tests/test-000030/test-000030.html)
 
